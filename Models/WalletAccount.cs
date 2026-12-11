@@ -40,7 +40,7 @@ public class WalletAccount
         {
             Amount = amount,
             Currency = Currency,
-            Type = "Deposit"
+            Type = TransactionType.Deposit
         });
     }
     
@@ -62,7 +62,7 @@ public class WalletAccount
         {
             Amount = amount,
             Currency = Currency,
-            Type = "Withdrawal"
+            Type = TransactionType.Withdrawal
         });
     }
 }

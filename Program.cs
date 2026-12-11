@@ -32,17 +32,19 @@ while (true)
         switch (choice)
         {
             case "1":
-                Console.Write("Enter deposit amount: ");
-                decimal depositAmount = decimal.Parse(Console.ReadLine() ?? "0");
-                account.Deposit(depositAmount);
-                Console.WriteLine("Deposit successful!\n");
+                if (TryReadAmount("Enter deposit amount: ", out decimal depositAmount))
+                {
+                    account.Deposit(depositAmount);
+                    Console.WriteLine("Deposit successful!\n");
+                }
                 break;
-            
+
             case "2":
-                Console.Write("Enter withdrawal amount: ");
-                decimal withdrawAmount = decimal.Parse(Console.ReadLine() ?? "0");
-                account.Withdraw(withdrawAmount);
-                Console.WriteLine("Withdrawal Successful\n");
+                if (TryReadAmount("Enter withdrawal amount: ", out decimal withdrawAmount))
+                {
+                    account.Withdraw(withdrawAmount);
+                    Console.WriteLine("Withdrawal Successful\n");
+                }
                 break;
 
             case "3":
@@ -72,4 +74,16 @@ while (true)
     {
         Console.WriteLine($"Error: {ex.Message}\n");
     }
+}
+
+static bool TryReadAmount(string prompt, out decimal amount)
+{
+    Console.Write(prompt);
+    if (!decimal.TryParse(Console.ReadLine(), out amount))
+    {
+        Console.WriteLine("Invalid amount format.\n");
+        return false;
+    }
+
+    return true;
 }
