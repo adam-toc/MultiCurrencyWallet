@@ -12,7 +12,8 @@ Console.WriteLine($"\nAccount created for {account.OwnerName} ({account.Currency
 
 while (true)
 {
-    Console.WriteLine($"---Balance: {account.Balance} {account.Currency} ---");
+    Console.Clear();
+    Console.WriteLine($"--- Balance: {account.Balance} {account.Currency} ---");
     Console.WriteLine("1. Deposit");
     Console.WriteLine("2. Withdraw");
     Console.WriteLine("3. Transaction History");
@@ -60,9 +61,6 @@ while (true)
                         Console.WriteLine($"[{tx.Timestamp:HH:mm:ss}] {tx.Type}: {tx.Amount} {tx.Currency}");
                     }
                 }
-                Console.WriteLine("\nPress any key to return to menu...");
-                Console.ReadKey();
-                Console.WriteLine();
                 break;
 
             default:
@@ -74,6 +72,9 @@ while (true)
     {
         Console.WriteLine($"Error: {ex.Message}\n");
     }
+
+    Console.WriteLine("Press any key to continue...");
+    Console.ReadKey(true);
 }
 
 static bool TryReadAmount(string prompt, out decimal amount)
